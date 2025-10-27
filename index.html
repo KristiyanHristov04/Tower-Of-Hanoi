@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кулата на Ханой</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="modal-overlay" id="rulesModal">
+        <div class="modal-content">
+            <h2>Правила на играта</h2>
+            <p><strong>Кулата на Ханой (Ханойската кула)</strong> е класическа математическа игра, измислена от френския математик Едуар Лука през 1883 година.</p>
+            
+            <p><strong>Цел на играта:</strong></p>
+            <p>Преместете всички дискове от левия стълб на десния стълб.</p>
+            
+            <p><strong>Правила:</strong></p>
+            <ul>
+                <li>Може да се мести само <strong>един диск</strong> на ход</li>
+                <li>Само <strong>най-горният диск</strong> от даден стълб може да бъде преместен</li>
+                <li><strong>НЕ МОЖЕ</strong> по-голям диск да бъде поставен върху по-малък</li>
+                <li>Можете да използвате централния стълб като помощен</li>
+            </ul>
+            
+            <p><strong>Как да играете:</strong></p>
+            <ul>
+                <li>Кликнете на диска, който искате да преместите</li>
+                <li>Кликнете на стълба, където искате да го поставите</li>
+            </ul>
+            
+            <p id="minMovesText">Минималният брой ходове за 5 диска е 31.</p>
+            
+            <button class="btn-understand" id="closeModalBtn">✓ Разбрах</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Кулата на Ханой</h1>
+        
+        <div class="stats">
+            <div class="stat-text">
+                <span class="stat-label">Ходове:</span>
+                <span class="stat-value" id="moves">0</span>
+            </div>
+            <div class="stat-text">
+                <span class="stat-label">Минимални ходове:</span>
+                <span class="stat-value" id="minMoves">31</span>
+            </div>
+        </div>
+
+        <div class="game-board">
+            <div class="peg-container">
+                <div class="peg" id="peg-0" data-peg="0"></div>
+                <div class="peg-label">Ляв стълб</div>
+            </div>
+            <div class="peg-container">
+                <div class="peg" id="peg-1" data-peg="1"></div>
+                <div class="peg-label">Централен стълб</div>
+            </div>
+            <div class="peg-container">
+                <div class="peg" id="peg-2" data-peg="2"></div>
+                <div class="peg-label">Десен стълб</div>
+            </div>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="controls">
+            <button class="btn-rules" id="rulesBtn"><i class="fa-solid fa-book"></i> Правила</button>
+            <button class="btn-solve" id="solveBtn"><i class="fa-solid fa-eye"></i> Покажи решение</button>
+            <button class="btn-reset" id="resetBtn"><i class="fa-solid fa-rotate-right"></i> Нова игра</button>
+        </div>
+    </div>
+
+    <div id="credits">
+        <p>Създадено от Кристиян Христов</p>
+        <a target="_blank" href="https://github.com/KristiyanHristov04"><i class="fa-brands fa-github"></i></a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
