@@ -346,3 +346,41 @@ button:disabled {
     scale: 1.1;
     color: #e8c8a2;
 }
+
+.mute-button {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 40px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8B4513, #A0522D);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.mute-button i {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.mute-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #A0522D, #CD853F);
+}
+
+.mute-button.muted {
+    background: linear-gradient(135deg, #696969, #808080);
+}
+
+.mute-button.muted:hover {
+    background: linear-gradient(135deg, #808080, #A9A9A9);
+}

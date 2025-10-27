@@ -6,6 +6,44 @@ let moveCount = 0;
 let isAnimating = false;
 let minMoves = Math.pow(2, NUM_DISKS) - 1;
 
+let pickSound, dropSound, errorSound, solvedSound;
+let isMuted = false;
+
+function initAudio() {
+    pickSound = document.getElementById('pickSound');
+    dropSound = document.getElementById('dropSound');
+    errorSound = document.getElementById('errorSound');
+    solvedSound = document.getElementById('solvedSound');
+}
+
+function playPickSound() {
+    if (pickSound && !isMuted) {
+        pickSound.currentTime = 0;
+        pickSound.play();
+    }
+}
+
+function playDropSound() {
+    if (dropSound && !isMuted) {
+        dropSound.currentTime = 0;
+        dropSound.play();
+    }
+}
+
+function playErrorSound() {
+    if (errorSound && !isMuted) {
+        errorSound.currentTime = 0;
+        errorSound.play();
+    }
+}
+
+function playSolvedSound() {
+    if (solvedSound && !isMuted) {
+        solvedSound.currentTime = 0;
+        solvedSound.play();
+    }
+}
+
 function initGame() {
     towers = [[], [], []];
     for (let i = NUM_DISKS; i >= 1; i--) {
@@ -71,6 +109,7 @@ function handleDiskClick(pegIndex, diskSize) {
         if (towers[pegIndex][towers[pegIndex].length - 1] === diskSize) {
             selectedDisk = diskSize;
             selectedPeg = pegIndex;
+            playPickSound();
             updateDisplay();
         }
     } else {
@@ -97,6 +136,7 @@ function handlePegClick(pegIndex) {
             updateDisplay();
             checkWin();
         } else {
+            playErrorSound();
             showMessage('Невалиден ход! Не може да слагате по-голям диск върху по-малък.');
             setTimeout(() => {
                 if (document.getElementById('message').textContent.includes('Невалиден')) {
@@ -129,6 +169,7 @@ function isValidMove(fromPeg, toPeg) {
 function moveDisk(fromPeg, toPeg) {
     const disk = towers[fromPeg].pop();
     towers[toPeg].push(disk);
+    playDropSound();
 }
 
 function updateMoves() {
@@ -144,6 +185,7 @@ function showMessage(msg, isSuccess = false) {
 
 function checkWin() {
     if (towers[2].length === NUM_DISKS) {
+        playSolvedSound();
         const message = moveCount === minMoves 
             ? `✓ Браво! Решихте играта с ${moveCount} хода (перфектно решение)!`
             : `✓ Честито! Решихте играта с ${moveCount} хода!`;
@@ -194,6 +236,7 @@ async function showSolution() {
     
     await sleep(1000);
     showMessage(`✓ Решението е завършено с ${moveCount} хода!`, true);
+    playSolvedSound();
     isAnimating = false;
     document.getElementById('solveBtn').disabled = false;
 }
@@ -214,8 +257,25 @@ document.getElementById('rulesBtn').addEventListener('click', () => {
     document.getElementById('rulesModal').classList.remove('hidden');
 });
 
+function toggleMute() {
+    isMuted = !isMuted;
+    const muteBtn = document.getElementById('muteBtn');
+    const icon = muteBtn.querySelector('i');
+    
+    if (isMuted) {
+        icon.className = 'fa-solid fa-volume-xmark';
+        muteBtn.classList.add('muted');
+    } else {
+        icon.className = 'fa-solid fa-volume-high';
+        muteBtn.classList.remove('muted');
+    }
+}
+
 window.addEventListener('load', () => {
     document.getElementById('rulesModal').classList.remove('hidden');
+    initAudio();
+    
+    document.getElementById('muteBtn').addEventListener('click', toggleMute);
 });
 
 initGame();
