@@ -254,7 +254,10 @@ document.getElementById('closeModalBtn').addEventListener('click', () => {
 });
 
 document.getElementById('rulesBtn').addEventListener('click', () => {
-    document.getElementById('rulesModal').classList.remove('hidden');
+    const modal = document.getElementById('rulesModal');
+    modal.classList.remove('hidden');
+    const modalContent = modal.querySelector('.modal-content');
+    modalContent.scrollTop = 0;
 });
 
 function toggleMute() {
@@ -272,7 +275,10 @@ function toggleMute() {
 }
 
 window.addEventListener('load', () => {
-    document.getElementById('rulesModal').classList.remove('hidden');
+    const modal = document.getElementById('rulesModal');
+    modal.classList.remove('hidden');
+    const modalContent = modal.querySelector('.modal-content');
+    modalContent.scrollTop = 0;
     initAudio();
     
     document.getElementById('muteBtn').addEventListener('click', toggleMute);
